@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  ExternalLink,
   Footprints,
   MapPin,
   Plane,
@@ -357,6 +358,23 @@ function getTransportIcon(transport: string) {
                   <p v-if="item.notes" class="mt-1.5 text-xs leading-relaxed text-[#546163] sm:text-sm">
                     {{ item.notes }}
                   </p>
+
+                  <!-- Google Maps Links -->
+                  <div v-if="item.mapLinks?.length" class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                    <a
+                      v-for="link in item.mapLinks"
+                      :key="`${item.id}-${link.label}`"
+                      :href="link.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :aria-label="`在 Google Maps 開啟 ${link.label}`"
+                      class="inline-flex items-center gap-1 rounded-lg border border-[#1F4E5F]/20 bg-[#1F4E5F]/[0.05] px-2.5 py-1 text-xs font-medium text-[#1F4E5F] hover:border-[#1F4E5F] hover:bg-[#1F4E5F] hover:text-white focus-visible:outline-2 focus-visible:outline-[#1F4E5F] transition-colors"
+                    >
+                      <MapPin class="size-3 shrink-0" />
+                      <span>{{ link.label }}</span>
+                      <ExternalLink class="size-2.5 shrink-0 opacity-70" />
+                    </a>
+                  </div>
                 </div>
 
                 <!-- Right badges: Status + Transport -->

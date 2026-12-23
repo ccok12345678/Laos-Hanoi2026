@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Coffee,
   Compass,
+  ExternalLink,
   MapPin,
   Plane,
   Sparkles,
@@ -257,6 +258,19 @@ const excludedHighlights = computed(() =>
             <p class="mt-1 text-xs text-[#546163]">
               入住夜：{{ hotel.dates.join('、') }}
             </p>
+            <div v-if="hotel.mapUrl" class="mt-2.5">
+              <a
+                :href="hotel.mapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`在 Google Maps 開啟 ${hotel.name}`"
+                class="inline-flex items-center gap-1 rounded-lg border border-[#1F4E5F]/20 bg-[#1F4E5F]/[0.05] px-2.5 py-1 text-xs font-medium text-[#1F4E5F] hover:border-[#1F4E5F] hover:bg-[#1F4E5F] hover:text-white focus-visible:outline-2 focus-visible:outline-[#1F4E5F] transition-colors"
+              >
+                <MapPin class="size-3 shrink-0" />
+                <span>Google Maps</span>
+                <ExternalLink class="size-2.5 shrink-0 opacity-70" />
+              </a>
+            </div>
           </div>
 
           <div
@@ -320,12 +334,29 @@ const excludedHighlights = computed(() =>
             </p>
           </div>
 
-          <p
-            v-if="item.notes && item.notes !== '—'"
-            class="mt-3 rounded-lg bg-[#FAF7F2] px-2.5 py-1.5 text-[11px] text-[#546163]"
-          >
-            備註：{{ item.notes }}
-          </p>
+          <div class="mt-3 space-y-2">
+            <p
+              v-if="item.notes && item.notes !== '—'"
+              class="rounded-lg bg-[#FAF7F2] px-2.5 py-1.5 text-[11px] text-[#546163]"
+            >
+              備註：{{ item.notes }}
+            </p>
+            <div v-if="item.mapLinks?.length" class="flex flex-wrap items-center gap-1.5">
+              <a
+                v-for="link in item.mapLinks"
+                :key="`${item.id}-${link.label}`"
+                :href="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`在 Google Maps 開啟 ${link.label}`"
+                class="inline-flex items-center gap-1 rounded-lg border border-[#1F4E5F]/20 bg-[#1F4E5F]/[0.05] px-2.5 py-1 text-xs font-medium text-[#1F4E5F] hover:border-[#1F4E5F] hover:bg-[#1F4E5F] hover:text-white focus-visible:outline-2 focus-visible:outline-[#1F4E5F] transition-colors"
+              >
+                <MapPin class="size-3 shrink-0" />
+                <span>{{ link.label }}</span>
+                <ExternalLink class="size-2.5 shrink-0 opacity-70" />
+              </a>
+            </div>
+          </div>
         </article>
       </div>
 

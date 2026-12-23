@@ -24,6 +24,11 @@ export type ChecklistStatus = '已完成' | '待確認'
 
 export type ScheduleCity = '龍坡邦' | '龍坡邦 → 河內' | '河內' | '河內 → 台北'
 
+export interface MapLink {
+  label: string
+  url: string
+}
+
 export interface TripOverview {
   title: string
   subtitle: string
@@ -56,6 +61,7 @@ export interface TripHighlight {
   description: string
   bookingStatus: string
   notes: string
+  mapLinks?: MapLink[]
 }
 
 export interface HotelStay {
@@ -68,6 +74,7 @@ export interface HotelStay {
   includesBreakfast: boolean
   dates: string[]
   status: '已確認' | '待確認'
+  mapUrl?: string
 }
 
 export interface ScheduleItem {
@@ -85,6 +92,7 @@ export interface ScheduleItem {
   hotel?: string
   status: ScheduleStatus
   priceNote?: string
+  mapLinks?: MapLink[]
 }
 
 export interface DayPlan {
@@ -107,6 +115,7 @@ export interface RestaurantRecommendation {
   highlights: string
   estimatedPerPersonNTD: number
   status: string
+  mapUrl?: string
 }
 
 export interface BudgetItem {

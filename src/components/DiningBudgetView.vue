@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { CalendarClock, MapPin, Users, UtensilsCrossed, Wallet } from 'lucide-vue-next'
+import { CalendarClock, ExternalLink, MapPin, Users, UtensilsCrossed, Wallet } from 'lucide-vue-next'
 import { budgetItems, budgetSummary, restaurants } from '@/data/itinerary'
 import type { BudgetCategory, RestaurantCity } from '@/types/itinerary'
 import {
@@ -126,12 +126,26 @@ const scaledGrandTotal = computed(() => budgetSummary.totalPerPersonNTD * travel
             </p>
           </div>
 
-          <div class="mt-4 flex items-baseline justify-between border-t border-dashed border-[#E5DDD0] pt-3">
-            <span class="text-xs text-[#546163]">預估消費</span>
-            <span class="font-editorial text-base font-bold tabular-nums text-[#1F4E5F]">
-              約 {{ formatNTD(rest.estimatedPerPersonNTD) }}
-              <span class="font-sans text-xs font-normal text-[#546163]">/ 人</span>
-            </span>
+          <div class="mt-4 flex items-center justify-between gap-2 border-t border-dashed border-[#E5DDD0] pt-3">
+            <div>
+              <span class="text-xs text-[#546163]">預估消費 </span>
+              <span class="font-editorial text-base font-bold tabular-nums text-[#1F4E5F]">
+                約 {{ formatNTD(rest.estimatedPerPersonNTD) }}
+                <span class="font-sans text-xs font-normal text-[#546163]">/ 人</span>
+              </span>
+            </div>
+            <a
+              v-if="rest.mapUrl"
+              :href="rest.mapUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`在 Google Maps 開啟 ${rest.name}`"
+              class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#1F4E5F]/20 bg-[#1F4E5F]/[0.05] px-2.5 py-1 text-xs font-medium text-[#1F4E5F] hover:border-[#1F4E5F] hover:bg-[#1F4E5F] hover:text-white focus-visible:outline-2 focus-visible:outline-[#1F4E5F] transition-colors"
+            >
+              <MapPin class="size-3 shrink-0" />
+              <span>地圖</span>
+              <ExternalLink class="size-2.5 shrink-0 opacity-70" />
+            </a>
           </div>
         </article>
       </div>

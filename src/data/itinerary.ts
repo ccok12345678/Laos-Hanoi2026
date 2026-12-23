@@ -13,6 +13,10 @@ import type {
   TripOverview,
 } from '@/types/itinerary'
 
+function googleMapsUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
 export const tripOverview: TripOverview = {
   title: '2026–2027 龍坡邦 ＆ 河內 跨年自由行行程表 (v3)',
   subtitle:
@@ -67,6 +71,9 @@ export const highlights: TripHighlight[] = [
     description: '精緻法式跨年大餐，約 NT$ 800～1,700/人',
     bookingStatus: '已訂位',
     notes: '支援刷卡與 NFC',
+    mapLinks: [
+      { label: 'Google Maps', url: googleMapsUrl('Gaspard Artisan Cuisine, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'highlight-2',
@@ -76,6 +83,9 @@ export const highlights: TripHighlight[] = [
     description: '石灰岩多層湛藍瀑布與林間健行',
     bookingStatus: '已訂票',
     notes: 'KKDAY 已訂（1060/P），建議帶泳衣/換洗衣物',
+    mapLinks: [
+      { label: 'Google Maps', url: googleMapsUrl('Kuang Si Falls, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'highlight-3',
@@ -85,6 +95,9 @@ export const highlights: TripHighlight[] = [
     description: '05:30–06:30 觀摩/參與佈施儀式',
     bookingStatus: '自由參與',
     notes: '穿著得體、保持安靜',
+    mapLinks: [
+      { label: '托缽主街', url: googleMapsUrl('Sakkaline Road, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'highlight-4',
@@ -94,6 +107,9 @@ export const highlights: TripHighlight[] = [
     description: '登頂俯瞰古城與湄公河/南康河夕陽',
     bookingStatus: '現場購票',
     notes: '約 328 階，早點卡位',
+    mapLinks: [
+      { label: 'Google Maps', url: googleMapsUrl('Mount Phousi, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'highlight-5',
@@ -103,6 +119,10 @@ export const highlights: TripHighlight[] = [
     description: '王宮博物館認識瀾滄歷史；TAEC 調整至 1/4 白天悠閒參觀',
     bookingStatus: '現場購票',
     notes: '王宮禁短褲無袖',
+    mapLinks: [
+      { label: '王宮博物館', url: googleMapsUrl('Royal Palace Museum, Luang Prabang, Laos') },
+      { label: 'TAEC', url: googleMapsUrl('Traditional Arts and Ethnology Centre, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'highlight-6',
@@ -112,6 +132,9 @@ export const highlights: TripHighlight[] = [
     description: '體驗天然染色、竹編或寮國傳統織布手作',
     bookingStatus: '建議先預約',
     notes: '附河畔景觀咖啡廳',
+    mapLinks: [
+      { label: 'Google Maps', url: googleMapsUrl('Ock Pop Tok Living Crafts Centre, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'highlight-7',
@@ -130,6 +153,10 @@ export const highlights: TripHighlight[] = [
     description: '法式殖民風 Fine Dining，建議提前訂位',
     bookingStatus: '待訂位',
     notes: '詳見「餐廳與預算」分頁',
+    mapLinks: [
+      { label: 'La Badiane', url: googleMapsUrl('La Badiane, Hanoi, Vietnam') },
+      { label: 'French Grill', url: googleMapsUrl('French Grill JW Marriott Hotel Hanoi, Vietnam') },
+    ],
   },
 ]
 
@@ -144,6 +171,7 @@ export const hotels: HotelStay[] = [
     includesBreakfast: false,
     dates: ['12/31', '1/1', '1/2'],
     status: '已確認',
+    mapUrl: googleMapsUrl('Villa Mira Heritage, Luang Prabang, Laos'),
   },
   {
     id: 'hotel-2',
@@ -155,6 +183,7 @@ export const hotels: HotelStay[] = [
     includesBreakfast: true,
     dates: ['1/3'],
     status: '已確認',
+    mapUrl: googleMapsUrl("Queen's House, Luang Prabang, Laos"),
   },
   {
     id: 'hotel-3',
@@ -184,6 +213,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '飛機',
     notes: '抵達 LPQ 機場辦理入境/落地簽，轉乘專車進古城',
     status: '已訂票',
+    mapLinks: [
+      { label: '龍坡邦國際機場 (LPQ)', url: googleMapsUrl('Luang Prabang International Airport, Laos') },
+    ],
   },
   {
     id: 'row-5',
@@ -199,6 +231,10 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '熟悉半島地形、欣賞湄公河黃昏',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: 'Villa Mira Heritage', url: googleMapsUrl('Villa Mira Heritage, Luang Prabang, Laos') },
+      { label: '龍坡邦湄公河畔', url: googleMapsUrl('Khem Khong, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-6',
@@ -214,6 +250,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '已訂位！招牌：干貝燉飯、水牛排、鴨胸、百香果塔',
     hotel: 'Villa Mira Heritage',
     status: '已訂位',
+    mapLinks: [
+      { label: 'Gaspard Artisan Cuisine', url: googleMapsUrl('Gaspard Artisan Cuisine, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-7',
@@ -229,6 +268,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '逛手作織品與工藝攤位，感受悠閒跨年夜',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: '龍坡邦夜市', url: googleMapsUrl('Luang Prabang Night Market, Laos') },
+    ],
   },
   {
     id: 'row-8',
@@ -244,6 +286,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '於湄公河畔酒吧小酌倒數迎接 2027，或視體力回飯店休息',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: '湄公河畔酒吧區', url: googleMapsUrl('Khem Khong, Luang Prabang, Laos') },
+    ],
   },
 
   // Day 2 — 1/1 (五)
@@ -261,6 +306,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '建議於主要街道或巷口安靜參與，著裝遮肩過膝',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: '托缽主街 (Sakkaline Rd)', url: googleMapsUrl('Sakkaline Road, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-10',
@@ -276,6 +324,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '瀾滄王朝代表性古寺，必看後殿「生命之樹」玻璃鑲嵌',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: '香通寺 Wat Xieng Thong', url: googleMapsUrl('Wat Xieng Thong, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-11',
@@ -291,6 +342,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '前王室宮殿，展出勃拉邦金佛與歷史文物（禁短褲無袖）',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: '龍坡邦王宮博物館', url: googleMapsUrl('Royal Palace Museum, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-12',
@@ -306,6 +360,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '休息避開正午日曬，可找間庭院咖啡廳用餐',
     hotel: 'Villa Mira Heritage',
     status: '彈性安排',
+    mapLinks: [
+      { label: '龍坡邦古城主街', url: googleMapsUrl('Sisavangvong Road, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-13',
@@ -321,6 +378,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '節奏放慢，保留體力傍晚爬普西山（TAEC 移至 1/4 上午）',
     hotel: 'Villa Mira Heritage',
     status: '彈性安排',
+    mapLinks: [
+      { label: '龍坡邦古城半島', url: googleMapsUrl('Luang Prabang Old Town, Laos') },
+    ],
   },
   {
     id: 'row-14',
@@ -336,6 +396,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '約 328 階，俯瞰湄公河與南康河交匯 360° 全景',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
+    mapLinks: [
+      { label: '普西山 Mount Phousi', url: googleMapsUrl('Mount Phousi, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-15',
@@ -351,6 +414,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '已訂位！荷花池畔浪漫寮國菜',
     hotel: 'Villa Mira Heritage',
     status: '已訂位',
+    mapLinks: [
+      { label: 'Manda de Laos', url: googleMapsUrl('Manda de Laos, Luang Prabang, Laos') },
+    ],
   },
 
   // Day 3 — 1/2 (六)
@@ -369,6 +435,9 @@ export const scheduleItems: ScheduleItem[] = [
     hotel: 'Villa Mira Heritage',
     status: '已訂票',
     priceNote: '1060/P',
+    mapLinks: [
+      { label: '關西瀑布 Kuang Si Falls', url: googleMapsUrl('Kuang Si Falls, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-17',
@@ -384,6 +453,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '悠閒欣賞河岸山景與日落',
     hotel: 'Villa Mira Heritage',
     status: '建議預訂',
+    mapLinks: [
+      { label: '湄公河遊船碼頭', url: googleMapsUrl('Mekong River Boat Pier, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-18',
@@ -399,6 +471,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: 'Hi-Fi 音響與精緻調酒，享受微醺夜晚',
     hotel: 'Villa Mira Heritage',
     status: '彈性安排',
+    mapLinks: [
+      { label: 'Lost In Baan', url: googleMapsUrl('Lost In Baan, Luang Prabang, Laos') },
+    ],
   },
 
   // Day 4 — 1/3 (日)
@@ -416,6 +491,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '體驗天然染布、竹編或傳統織布（半日課程）',
     hotel: "Queen's House (含早餐)",
     status: '建議預訂',
+    mapLinks: [
+      { label: 'Ock Pop Tok 活工藝中心', url: googleMapsUrl('Ock Pop Tok Living Crafts Centre, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-20',
@@ -431,6 +509,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '面向湄公河享用輕食與手沖咖啡',
     hotel: "Queen's House (含早餐)",
     status: '彈性安排',
+    mapLinks: [
+      { label: 'Silk Road Cafe (Ock Pop Tok)', url: googleMapsUrl('Silk Road Cafe Ock Pop Tok, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-21',
@@ -446,6 +527,10 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '推薦 Le Banneton 或 Saffron Coffee',
     hotel: "Queen's House (含早餐)",
     status: '彈性安排',
+    mapLinks: [
+      { label: 'Le Banneton Café', url: googleMapsUrl('Le Banneton Cafe & French Bakery, Luang Prabang, Laos') },
+      { label: 'Saffron Coffee', url: googleMapsUrl('Saffron Coffee, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-22',
@@ -461,6 +546,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '河畔法寮融合料理，享受在龍坡邦的最後一晚',
     hotel: "Queen's House (含早餐)",
     status: '已訂位',
+    mapLinks: [
+      { label: 'The Belle Rive Terrace', url: googleMapsUrl('The Belle Rive Boutique Hotel, Luang Prabang, Laos') },
+    ],
   },
 
   // Day 5 — 1/4 (一)
@@ -477,6 +565,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '步行',
     notes: '小而精緻，深度了解寮國四大少數民族文化與織品工藝',
     status: '待出發',
+    mapLinks: [
+      { label: 'TAEC 民族學中心', url: googleMapsUrl('Traditional Arts and Ethnology Centre, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-24',
@@ -491,6 +582,10 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '步行',
     notes: '可購買寮國精品咖啡豆、手工織品或桑皮紙筆記本',
     status: '彈性安排',
+    mapLinks: [
+      { label: "Queen's House", url: googleMapsUrl("Queen's House, Luang Prabang, Laos") },
+      { label: '古城伴手禮街區', url: googleMapsUrl('Sisavangvong Road, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-25',
@@ -505,6 +600,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '步行',
     notes: '享受龍坡邦最後的慢活午餐時光',
     status: '彈性安排',
+    mapLinks: [
+      { label: '龍坡邦古城區', url: googleMapsUrl('Luang Prabang Old Town, Laos') },
+    ],
   },
   {
     id: 'row-26',
@@ -519,6 +617,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '步行',
     notes: '依當日步調自由安排，留時間回飯店取行李',
     status: '彈性安排',
+    mapLinks: [
+      { label: '龍坡邦古城主街', url: googleMapsUrl('Sakkaline Road, Luang Prabang, Laos') },
+    ],
   },
   {
     id: 'row-27',
@@ -533,6 +634,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '專車 / 嘟嘟車',
     notes: '市區至機場僅約 15–20 分鐘，預留時間報到通關',
     status: '待出發',
+    mapLinks: [
+      { label: '龍坡邦國際機場 (LPQ)', url: googleMapsUrl('Luang Prabang International Airport, Laos') },
+    ],
   },
   {
     id: 'row-28',
@@ -547,6 +651,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '飛機',
     notes: '入境越南備妥 A4 列印之 e-Visa 紙本，晚上抵達',
     status: '已訂票',
+    mapLinks: [
+      { label: '河內內排國際機場 (HAN)', url: googleMapsUrl('Noi Bai International Airport, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-29',
@@ -562,6 +669,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '抵飯店安頓後，於老城區輕鬆吃道地越式晚餐',
     hotel: '河內飯店（待確認）',
     status: '彈性安排',
+    mapLinks: [
+      { label: '河內老城區', url: googleMapsUrl('Old Quarter, Hoan Kiem, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-30',
@@ -577,6 +687,10 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '欣賞玉山祠與紅橋夜景，消化一下',
     hotel: '河內飯店（待確認）',
     status: '待出發',
+    mapLinks: [
+      { label: '還劍湖 Hoàn Kiếm Lake', url: googleMapsUrl('Hoan Kiem Lake, Hanoi, Vietnam') },
+      { label: '玉山祠 Ngoc Son Temple', url: googleMapsUrl('Ngoc Son Temple, Hanoi, Vietnam') },
+    ],
   },
 
   // Day 6 — 1/5 (二)
@@ -594,6 +708,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '建於 1070 年，欣賞奎文閣與千年進士碑林',
     hotel: '河內飯店（待確認）',
     status: '待出發',
+    mapLinks: [
+      { label: '河內文廟（國子監）', url: googleMapsUrl('Temple of Literature, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-32',
@@ -609,6 +726,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '河內必吃經典特色料理',
     hotel: '河內飯店（待確認）',
     status: '彈性安排',
+    mapLinks: [
+      { label: 'Chả Cá Lã Vọng', url: googleMapsUrl('Cha Ca La Vong, 14 Cha Ca, Hoan Kiem, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-33',
@@ -624,6 +744,10 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '補逛老城區街景、感受法式殖民建築氛圍',
     hotel: '河內飯店（待確認）',
     status: '待出發',
+    mapLinks: [
+      { label: '聖若瑟主教座堂', url: googleMapsUrl("St. Joseph's Cathedral, Hanoi, Vietnam") },
+      { label: '三十六古街', url: googleMapsUrl('Hanoi Old Quarter, Vietnam') },
+    ],
   },
   {
     id: 'row-34',
@@ -639,6 +763,9 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '傳統文化演出，建議提前網路購票',
     hotel: '河內飯店（待確認）',
     status: '建議預訂',
+    mapLinks: [
+      { label: '昇龍水上木偶劇院', url: googleMapsUrl('Thang Long Water Puppet Theatre, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-35',
@@ -654,6 +781,10 @@ export const scheduleItems: ScheduleItem[] = [
     notes: '質感法式 Fine Dining，為旅程畫下完美句點',
     hotel: '河內飯店（待確認）',
     status: '待訂位',
+    mapLinks: [
+      { label: 'La Badiane', url: googleMapsUrl('La Badiane, Hanoi, Vietnam') },
+      { label: 'French Grill (JW Marriott)', url: googleMapsUrl('French Grill JW Marriott Hotel Hanoi, Vietnam') },
+    ],
   },
 
   // Day 7 — 1/6 (三)
@@ -670,6 +801,11 @@ export const scheduleItems: ScheduleItem[] = [
     transport: 'Grab / 計程車',
     notes: '欣賞法式總督府建築群與歷史地標',
     status: '待出發',
+    mapLinks: [
+      { label: '巴亭廣場', url: googleMapsUrl('Ba Dinh Square, Hanoi, Vietnam') },
+      { label: '胡志明陵寢', url: googleMapsUrl('Ho Chi Minh Mausoleum, Hanoi, Vietnam') },
+      { label: '一柱寺', url: googleMapsUrl('One Pillar Pagoda, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-37',
@@ -684,6 +820,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '步行 / Grab',
     notes: '購買越南腰果、精品咖啡豆、蓮花茶',
     status: '彈性安排',
+    mapLinks: [
+      { label: '河內老城區', url: googleMapsUrl('Old Quarter, Hoan Kiem, Hanoi, Vietnam') },
+    ],
   },
   {
     id: 'row-38',
@@ -698,6 +837,9 @@ export const scheduleItems: ScheduleItem[] = [
     transport: '專車 / Grab',
     notes: '老城區至機場約 45–60 分鐘，預留通關時間',
     status: '已訂票',
+    mapLinks: [
+      { label: '河內內排國際機場 (HAN)', url: googleMapsUrl('Noi Bai International Airport, Hanoi, Vietnam') },
+    ],
   },
 ]
 
@@ -746,6 +888,7 @@ export const restaurants: RestaurantRecommendation[] = [
     highlights: '兩層樓老木屋＋庭院氛圍極佳；干貝燉飯、水牛排、鴨胸、百香果塔',
     estimatedPerPersonNTD: 1400,
     status: '已訂位',
+    mapUrl: googleMapsUrl('Gaspard Artisan Cuisine, Luang Prabang, Laos'),
   },
   {
     id: 'rest-2',
@@ -756,6 +899,7 @@ export const restaurants: RestaurantRecommendation[] = [
     highlights: '圍繞荷花池畔的浪漫老宅，擺盤精緻有儀式感',
     estimatedPerPersonNTD: 900,
     status: '已訂位',
+    mapUrl: googleMapsUrl('Manda de Laos, Luang Prabang, Laos'),
   },
   {
     id: 'rest-3',
@@ -766,6 +910,7 @@ export const restaurants: RestaurantRecommendation[] = [
     highlights: '湄公河畔開闊露台，日落與夜景氛圍佳',
     estimatedPerPersonNTD: 800,
     status: '已訂位',
+    mapUrl: googleMapsUrl('The Belle Rive Boutique Hotel, Luang Prabang, Laos'),
   },
   {
     id: 'rest-4',
@@ -776,6 +921,7 @@ export const restaurants: RestaurantRecommendation[] = [
     highlights: '河內最知名法式餐廳之一，綠意老別墅風格，商業午餐/晚餐皆強',
     estimatedPerPersonNTD: 1800,
     status: '推薦首選',
+    mapUrl: googleMapsUrl('La Badiane, Hanoi, Vietnam'),
   },
   {
     id: 'rest-5',
@@ -786,6 +932,7 @@ export const restaurants: RestaurantRecommendation[] = [
     highlights: '五星飯店頂級開放式廚房，經典法式料理與豐富酒單',
     estimatedPerPersonNTD: 2800,
     status: '備選',
+    mapUrl: googleMapsUrl('French Grill JW Marriott Hotel Hanoi, Vietnam'),
   },
   {
     id: 'rest-6',
@@ -796,6 +943,7 @@ export const restaurants: RestaurantRecommendation[] = [
     highlights: '隱身三十六古街 1928 年法式老宅，氣氛濃厚',
     estimatedPerPersonNTD: 1500,
     status: '備選',
+    mapUrl: googleMapsUrl('Green Tangerine, Hanoi, Vietnam'),
   },
 ]
 
