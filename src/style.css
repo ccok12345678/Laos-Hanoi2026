@@ -11,8 +11,10 @@
   --color-gold: #D9A05B;
   --color-terracotta: #C86D51;
 
-  --font-serif-tc: "Noto Serif TC", "Songti TC", Georgia, serif;
   --font-sans-tc: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 @layer base {
@@ -21,10 +23,6 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     scroll-behavior: smooth;
-  }
-
-  h1, h2, h3, .font-editorial {
-    font-family: var(--font-serif-tc);
   }
 }
 
