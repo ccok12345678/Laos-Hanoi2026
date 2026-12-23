@@ -14,9 +14,9 @@ import type {
 } from '@/types/itinerary'
 
 export const tripOverview: TripOverview = {
-  title: '2026–2027 龍坡邦 ＆ 河內 跨年自由行行程表 (v2)',
+  title: '2026–2027 龍坡邦 ＆ 河內 跨年自由行行程表 (v3)',
   subtitle:
-    '旅遊日期：2026/12/31（四）～ 2027/01/06（三）｜共 7 天 6 夜｜已更新 1/4 VN930 為約 17:00 傍晚起飛',
+    '旅遊日期：2026/12/31（四）～ 2027/01/06（三）｜共 7 天 6 夜｜已更新 1/4 VN930 為 19:15–20:15 起飛',
   startDate: '2026-12-31',
   endDate: '2027-01-06',
   dateRangeLabel: '2026/12/31 – 2027/01/06',
@@ -42,9 +42,9 @@ export const flights: FlightInfo[] = [
     id: 'flight-2',
     date: '2027/01/04',
     weekday: '一',
-    flightNumber: 'VN930 (約17:00)',
+    flightNumber: 'VN930 (19:15–20:15)',
     route: '龍坡邦 (LPQ) → 河內 (HAN)',
-    notes: '約下午 5 點起飛；建議 14:45–15:00 前抵達機場，晚上抵河內',
+    notes: '19:15 起飛、20:15 抵河內；建議 16:00–17:00 前往機場',
     status: '已訂票',
   },
   {
@@ -72,17 +72,17 @@ export const highlights: TripHighlight[] = [
     id: 'highlight-2',
     category: '必排景點',
     item: '關西瀑布（Kuang Si Waterfall）',
-    dateLocation: '1/2 上午（龍坡邦）',
+    dateLocation: '1/2 全日（龍坡邦）',
     description: '石灰岩多層湛藍瀑布與林間健行',
-    bookingStatus: '現場購票',
-    notes: '建議帶泳衣/換洗衣物',
+    bookingStatus: '已訂票',
+    notes: 'KKDAY 已訂（1060/P），建議帶泳衣/換洗衣物',
   },
   {
     id: 'highlight-3',
     category: '必排體驗',
     item: '清晨僧侶托缽（Tak Bat）',
     dateLocation: '1/1 清晨（龍坡邦）',
-    description: '05:30–06:00 觀摩/參與佈施儀式',
+    description: '05:30–06:30 觀摩/參與佈施儀式',
     bookingStatus: '自由參與',
     notes: '穿著得體、保持安靜',
   },
@@ -143,6 +143,7 @@ export const hotels: HotelStay[] = [
     nights: 3,
     includesBreakfast: false,
     dates: ['12/31', '1/1', '1/2'],
+    status: '已確認',
   },
   {
     id: 'hotel-2',
@@ -152,7 +153,19 @@ export const hotels: HotelStay[] = [
     checkOut: '1/4',
     nights: 1,
     includesBreakfast: true,
-    dates: ['1/3', '1/4'],
+    dates: ['1/3'],
+    status: '已確認',
+  },
+  {
+    id: 'hotel-3',
+    name: '河內飯店（待確認）',
+    city: '河內',
+    checkIn: '1/4',
+    checkOut: '1/6',
+    nights: 2,
+    includesBreakfast: false,
+    dates: ['1/4', '1/5'],
+    status: '待確認',
   },
 ]
 
@@ -228,7 +241,7 @@ export const scheduleItems: ScheduleItem[] = [
     timeSlot: '23:00–00:00',
     activity: '河畔酒吧跨年 (或太累回飯店睡覺)',
     transport: '步行',
-    notes: '逛手作織品與工藝攤位，感受悠閒跨年夜',
+    notes: '於湄公河畔酒吧小酌倒數迎接 2027，或視體力回飯店休息',
     hotel: 'Villa Mira Heritage',
     status: '待出發',
   },
@@ -335,7 +348,7 @@ export const scheduleItems: ScheduleItem[] = [
     timeSlot: '19:30–21:30',
     activity: '晚餐：Manda de Laos（或河畔景觀餐廳）',
     transport: '步行 / 嘟嘟車',
-    notes: '荷花池畔浪漫寮國菜，建議提前訂位',
+    notes: '已訂位！荷花池畔浪漫寮國菜',
     hotel: 'Villa Mira Heritage',
     status: '已訂位',
   },
@@ -443,7 +456,7 @@ export const scheduleItems: ScheduleItem[] = [
     weekday: '日',
     city: '龍坡邦',
     timeSlot: '18:15–20:30',
-    activity: '晚餐：The Belle Rive Terrace（看夕陽~)',
+    activity: '晚餐：The Belle Rive Terrace（看夕陽~）',
     transport: '步行',
     notes: '河畔法寮融合料理，享受在龍坡邦的最後一晚',
     hotel: "Queen's House (含早餐)",
@@ -463,7 +476,6 @@ export const scheduleItems: ScheduleItem[] = [
     activity: 'TAEC 傳統藝術與民族學中心',
     transport: '步行',
     notes: '小而精緻，深度了解寮國四大少數民族文化與織品工藝',
-    hotel: "Queen's House (含早餐)",
     status: '待出發',
   },
   {
@@ -478,7 +490,6 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '飯店退房寄放行李 ＆ 伴手禮最後採買',
     transport: '步行',
     notes: '可購買寮國精品咖啡豆、手工織品或桑皮紙筆記本',
-    hotel: "Queen's House (含早餐)",
     status: '彈性安排',
   },
   {
@@ -493,7 +504,6 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '午餐：古城悠閒早午餐',
     transport: '步行',
     notes: '享受龍坡邦最後的慢活午餐時光',
-    hotel: "Queen's House (含早餐)",
     status: '彈性安排',
   },
   {
@@ -507,10 +517,8 @@ export const scheduleItems: ScheduleItem[] = [
     timeSlot: '13:45–16:00',
     activity: '寮國咖啡廳/小按摩(?)/街上走走',
     transport: '步行',
-    notes: '',
-    hotel: "Queen's House (含早餐)",
-    status: '',
-    normalizedFromDate: '1/5',
+    notes: '依當日步調自由安排，留時間回飯店取行李',
+    status: '彈性安排',
   },
   {
     id: 'row-27',
@@ -524,7 +532,6 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '取行李、前往 LPQ 機場',
     transport: '專車 / 嘟嘟車',
     notes: '市區至機場僅約 15–20 分鐘，預留時間報到通關',
-    hotel: "Queen's House (含早餐)",
     status: '待出發',
   },
   {
@@ -535,8 +542,8 @@ export const scheduleItems: ScheduleItem[] = [
     fullDate: '2027/01/04',
     weekday: '一',
     city: '龍坡邦 → 河內',
-    timeSlot: '約 17:00',
-    activity: 'VN930 龍坡邦 (LPQ) → 河內 (HAN) (19:15-20:15)',
+    timeSlot: '19:15–20:15',
+    activity: 'VN930 龍坡邦 (LPQ) → 河內 (HAN)',
     transport: '飛機',
     notes: '入境越南備妥 A4 列印之 e-Visa 紙本，晚上抵達',
     status: '已訂票',
@@ -553,6 +560,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '飯店 Check-in ＆ 晚餐：炭烤豬肉米線 / 河粉',
     transport: 'Grab / 步行',
     notes: '抵飯店安頓後，於老城區輕鬆吃道地越式晚餐',
+    hotel: '河內飯店（待確認）',
     status: '彈性安排',
   },
   {
@@ -567,6 +575,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '還劍湖（Hoàn Kiếm Lake）夜景漫步',
     transport: '步行',
     notes: '欣賞玉山祠與紅橋夜景，消化一下',
+    hotel: '河內飯店（待確認）',
     status: '待出發',
   },
 
@@ -583,6 +592,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '河內文廟（國子監）',
     transport: 'Grab / 計程車',
     notes: '建於 1070 年，欣賞奎文閣與千年進士碑林',
+    hotel: '河內飯店（待確認）',
     status: '待出發',
   },
   {
@@ -597,6 +607,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '午餐：越式古法煎魚（Chả Cá Lã Vọng）',
     transport: 'Grab / 計程車',
     notes: '河內必吃經典特色料理',
+    hotel: '河內飯店（待確認）',
     status: '彈性安排',
   },
   {
@@ -611,6 +622,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '聖若瑟主教座堂 ＆ 雞蛋咖啡＋三十六古街',
     transport: '步行',
     notes: '補逛老城區街景、感受法式殖民建築氛圍',
+    hotel: '河內飯店（待確認）',
     status: '待出發',
   },
   {
@@ -625,6 +637,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '昇龍水上木偶劇院（Water Puppet）',
     transport: '步行',
     notes: '傳統文化演出，建議提前網路購票',
+    hotel: '河內飯店（待確認）',
     status: '建議預訂',
   },
   {
@@ -639,6 +652,7 @@ export const scheduleItems: ScheduleItem[] = [
     activity: '晚餐：河內法式餐廳（La Badiane 或 French Grill）',
     transport: 'Grab / 計程車',
     notes: '質感法式 Fine Dining，為旅程畫下完美句點',
+    hotel: '河內飯店（待確認）',
     status: '待訂位',
   },
 
@@ -741,7 +755,7 @@ export const restaurants: RestaurantRecommendation[] = [
     suggestedSlot: '1/1 晚餐',
     highlights: '圍繞荷花池畔的浪漫老宅，擺盤精緻有儀式感',
     estimatedPerPersonNTD: 900,
-    status: '建議預訂',
+    status: '已訂位',
   },
   {
     id: 'rest-3',
@@ -751,7 +765,7 @@ export const restaurants: RestaurantRecommendation[] = [
     suggestedSlot: '1/3 晚餐',
     highlights: '湄公河畔開闊露台，日落與夜景氛圍佳',
     estimatedPerPersonNTD: 800,
-    status: '建議預訂',
+    status: '已訂位',
   },
   {
     id: 'rest-4',

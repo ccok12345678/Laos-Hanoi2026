@@ -98,7 +98,9 @@ export function useGlobalSearch(query: Ref<string>) {
           badge: f.status,
         })),
       ...hotels
-        .filter((h) => matchesQuery([h.name, h.city, h.checkIn, h.checkOut, h.includesBreakfast ? '含早餐' : ''], terms))
+        .filter((h) =>
+          matchesQuery([h.name, h.city, h.checkIn, h.checkOut, h.status, h.includesBreakfast ? '含早餐' : ''], terms),
+        )
         .map((h) => ({
           id: `search-${h.id}`,
           targetTab: 'overview' as AppTab,
@@ -107,7 +109,7 @@ export function useGlobalSearch(query: Ref<string>) {
           title: h.name,
           subtitle: `${h.city}住宿 · ${h.checkIn}–${h.checkOut}（${h.nights}晚）`,
           meta: '住宿資訊',
-          badge: h.includesBreakfast ? '含早餐' : `${h.nights} 晚`,
+          badge: h.status === '待確認' ? h.status : h.includesBreakfast ? '含早餐' : `${h.nights} 晚`,
         })),
     ]
 

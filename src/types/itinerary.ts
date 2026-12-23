@@ -67,6 +67,7 @@ export interface HotelStay {
   nights: number
   includesBreakfast: boolean
   dates: string[]
+  status: '已確認' | '待確認'
 }
 
 export interface ScheduleItem {
@@ -84,8 +85,6 @@ export interface ScheduleItem {
   hotel?: string
   status: ScheduleStatus
   priceNote?: string
-  /** Set when the source Excel date cell was normalized (e.g. row 26 '1/5' -> '1/4') */
-  normalizedFromDate?: string
 }
 
 export interface DayPlan {

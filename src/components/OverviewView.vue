@@ -67,7 +67,7 @@ const excludedHighlights = computed(() =>
         </div>
 
         <h1 class="mt-4 font-editorial text-2xl font-bold leading-snug tracking-wide text-white sm:text-4xl">
-          2026–2027 龍坡邦 ＆ 河內<br class="sm:hidden" />跨年自由行行程表
+          {{ tripOverview.title }}
         </h1>
 
         <p class="mt-3 text-sm leading-relaxed text-[#E3ECEE] sm:text-base">
@@ -107,7 +107,7 @@ const excludedHighlights = computed(() =>
             龍坡邦 · 河內
           </p>
           <p class="mt-0.5 text-[11px] text-[#CBE0E4] group-hover:text-white">
-            3 段越南航空航班
+            3 趟越航航程（4 班次）
           </p>
         </button>
 
@@ -124,7 +124,7 @@ const excludedHighlights = computed(() =>
             {{ formatNTD(tripOverview.estimatedBudgetNTD) }}
           </p>
           <p class="mt-0.5 text-[11px] text-[#CBE0E4] group-hover:text-white">
-            不含機票與住宿
+            不含機票住宿 · 含寮簽 {{ formatNTD(tripOverview.laosVisaEstimateNTD) }}
           </p>
         </button>
 
@@ -155,10 +155,10 @@ const excludedHighlights = computed(() =>
             <Plane class="size-5 text-[#2A9D8F]" />
             航班資訊與轉機提醒
           </h2>
-          <p class="mt-0.5 text-xs text-[#546163]">越南航空全程 3 段航程皆已完成開票</p>
+          <p class="mt-0.5 text-xs text-[#546163]">越南航空全程 3 趟航程（VN579 / VN931 / VN930 / VN578）皆已完成開票</p>
         </div>
         <span class="rounded-full bg-[#2A9D8F]/12 px-3 py-1 text-xs font-semibold text-[#166B61]">
-          共 {{ flights.length }} 段航班
+          共 {{ flights.length }} 趟航程
         </span>
       </div>
 
@@ -209,43 +209,58 @@ const excludedHighlights = computed(() =>
         <div>
           <h2 id="heading-hotels" class="flex items-center gap-2 font-editorial text-xl font-bold text-[#1F4E5F]">
             <BedDouble class="size-5 text-[#D9A05B]" />
-            已確認住宿資訊
+            住宿資訊
           </h2>
-          <p class="mt-0.5 text-xs text-[#546163]">龍坡邦古城區 4 晚精品旅宿（1/4 晚間轉往河內）</p>
+          <p class="mt-0.5 text-xs text-[#546163]">全程 6 晚住宿：龍坡邦 4 晚已確認、河內 2 晚待確認</p>
         </div>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="grid gap-4 md:grid-cols-3">
         <article
           v-for="hotel in hotels"
           :id="`hotel-${hotel.id}`"
           :key="hotel.id"
-          class="scroll-anchor flex flex-col justify-between rounded-2xl border border-[#E5DDD0] bg-white p-5 sm:flex-row sm:items-center sm:gap-5"
+          class="scroll-anchor flex flex-col justify-between gap-4 rounded-2xl border border-[#E5DDD0] bg-white p-5"
           :class="{ 'jump-highlight': highlightedDomId === `hotel-${hotel.id}` }"
         >
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full bg-[#D9A05B]/16 px-2.5 py-0.5 text-xs font-semibold text-[#865518]">
-                {{ hotel.city }}
-              </span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span
+                  class="rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  :class="
+                    hotel.city === '河內'
+                      ? 'bg-[#2A9D8F]/14 text-[#166B61]'
+                      : 'bg-[#D9A05B]/16 text-[#865518]'
+                  "
+                >
+                  {{ hotel.city }}
+                </span>
+                <span
+                  v-if="hotel.includesBreakfast"
+                  class="inline-flex items-center gap-1 rounded-full bg-[#2A9D8F]/14 px-2.5 py-0.5 text-xs font-medium text-[#166B61]"
+                >
+                  <Coffee class="size-3" />
+                  含早餐
+                </span>
+              </div>
               <span
-                v-if="hotel.includesBreakfast"
-                class="inline-flex items-center gap-1 rounded-full bg-[#2A9D8F]/14 px-2.5 py-0.5 text-xs font-medium text-[#166B61]"
+                class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium"
+                :class="getStatusBadgeClass(hotel.status)"
               >
-                <Coffee class="size-3" />
-                含早餐
+                {{ hotel.status }}
               </span>
             </div>
-            <h3 class="mt-2 font-editorial text-lg font-bold text-[#1C2526]">
+            <h3 class="mt-2.5 font-editorial text-lg font-bold text-[#1C2526]">
               {{ hotel.name }}
             </h3>
             <p class="mt-1 text-xs text-[#546163]">
-              入住期間涵蓋：{{ hotel.dates.join('、') }}
+              入住夜：{{ hotel.dates.join('、') }}
             </p>
           </div>
 
           <div
-            class="mt-4 flex shrink-0 items-center justify-between gap-3 rounded-xl bg-[#FAF7F2] px-4 py-3 text-right sm:mt-0 sm:flex-col sm:items-end"
+            class="flex items-center justify-between gap-3 rounded-xl bg-[#FAF7F2] px-4 py-3"
           >
             <div class="text-xs font-medium tabular-nums text-[#546163]">
               {{ hotel.checkIn }} – {{ hotel.checkOut }}

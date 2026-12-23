@@ -15,7 +15,7 @@ defineProps<{
 }>()
 
 const selectedRestaurantCity = ref<'全部' | RestaurantCity>('全部')
-const travelerCount = ref<number>(2)
+const travelerCount = ref<number>(1)
 const presetCounts = [1, 2, 3, 4]
 
 const filteredRestaurants = computed(() => {

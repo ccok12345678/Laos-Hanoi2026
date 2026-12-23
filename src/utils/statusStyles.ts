@@ -5,6 +5,7 @@ export function getStatusBadgeClass(status: ScheduleStatus | string): string {
     case '已訂位':
     case '已訂票':
     case '已完成':
+    case '已確認':
       return 'bg-[#2A9D8F]/14 text-[#166B61] border-[#2A9D8F]/30'
     case '建議預訂':
     case '建議先預約':
