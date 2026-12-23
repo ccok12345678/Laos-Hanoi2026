@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAF7F2;
+  --color-paper-subtle: #F2ECE1;
+  --color-paper-border: #E5DDD0;
+  --color-ink: #1C2526;
+  --color-ink-muted: #546163;
+  --color-mekong: #1F4E5F;
+  --color-mekong-light: #2A9D8F;
+  --color-gold: #D9A05B;
+  --color-terracotta: #C86D51;
+
+  --font-serif-tc: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-sans-tc: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-tc);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif-tc);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-anchor {
+  scroll-margin-top: 8.5rem;
+}
+
+/* Subtle paper grain pattern for hero */
+.indochine-hero-bg {
+  background-color: #1F4E5F;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(217, 160, 91, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(42, 157, 143, 0.25) 0%, transparent 50%),
+    linear-gradient(135deg, #193F4D 0%, #1F4E5F 52%, #245B6B 100%);
+}
+
+/* Highlight pulse when jumping from global search */
+@keyframes jumpHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 160, 91, 0.65);
+    background-color: rgba(217, 160, 91, 0.16);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(217, 160, 91, 0);
+    background-color: rgba(217, 160, 91, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 160, 91, 0);
+  }
+}
+
+.jump-highlight {
+  animation: jumpHighlight 1.8s ease-out;
+  border-color: #D9A05B !important;
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .jump-highlight {
+    animation: none;
+    outline: 2px solid #D9A05B;
+  }
+}
