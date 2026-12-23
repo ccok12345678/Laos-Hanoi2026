@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
   CalendarDays,
   CheckSquare,
@@ -21,10 +21,17 @@ import { tripOverview } from '@/data/itinerary'
 const activeTab = ref<AppTab>('overview')
 const searchQuery = ref('')
 const searchInputRef = ref<HTMLInputElement | null>(null)
+const topRowRef = ref<HTMLElement | null>(null)
+const topRowHeight = ref(0)
+const isHeaderCompact = ref(false)
+const isSearchFocused = ref(false)
 const highlightedDomId = ref<string | null>(null)
 const focusDayNumber = ref<number | null>(null)
 
 let highlightTimer: number | null = null
+let lastScrollY = 0
+let scrollTicking = false
+let topRowResizeObserver: ResizeObserver | null = null
 
 const { doneCount, totalCount } = useChecklist()
 const { isSearching, groupedResults, totalMatches } = useGlobalSearch(searchQuery)
@@ -44,6 +51,7 @@ const tabs: Array<{
 function switchTab(tab: AppTab) {
   activeTab.value = tab
   searchQuery.value = ''
+  isHeaderCompact.value = false
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
@@ -92,6 +100,7 @@ function handleGlobalKeydown(event: KeyboardEvent) {
 
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault()
+    isHeaderCompact.value = false
     searchInputRef.value?.focus()
     searchInputRef.value?.select()
     return
@@ -99,6 +108,7 @@ function handleGlobalKeydown(event: KeyboardEvent) {
 
   if (event.key === '/' && !isTyping) {
     event.preventDefault()
+    isHeaderCompact.value = false
     searchInputRef.value?.focus()
     return
   }
@@ -109,12 +119,74 @@ function handleGlobalKeydown(event: KeyboardEvent) {
   }
 }
 
+function measureTopRow() {
+  if (topRowRef.value) {
+    topRowHeight.value = topRowRef.value.getBoundingClientRect().height
+  }
+}
+
+function updateHeaderCompactState() {
+  scrollTicking = false
+  const currentY = Math.max(0, window.scrollY)
+  const delta = currentY - lastScrollY
+
+  if (isSearching.value || isSearchFocused.value || currentY <= 16) {
+    isHeaderCompact.value = false
+    lastScrollY = currentY
+    return
+  }
+
+  // Ignore elastic overscroll bounce at the bottom of the page
+  const maxScrollY = document.documentElement.scrollHeight - window.innerHeight
+  if (maxScrollY > 0 && currentY >= maxScrollY - 4) {
+    lastScrollY = currentY
+    return
+  }
+
+  if (Math.abs(delta) < 6) {
+    return
+  }
+
+  const hideThreshold = Math.max(topRowHeight.value, 48)
+  if (delta > 0 && currentY > hideThreshold) {
+    isHeaderCompact.value = true
+  } else if (delta < 0) {
+    isHeaderCompact.value = false
+  }
+
+  lastScrollY = currentY
+}
+
+function handleScroll() {
+  if (!scrollTicking) {
+    scrollTicking = true
+    window.requestAnimationFrame(updateHeaderCompactState)
+  }
+}
+
+watch(isSearching, (searching) => {
+  if (searching) {
+    isHeaderCompact.value = false
+  }
+})
+
 onMounted(() => {
+  lastScrollY = Math.max(0, window.scrollY)
+  measureTopRow()
+  if (typeof ResizeObserver !== 'undefined' && topRowRef.value) {
+    topRowResizeObserver = new ResizeObserver(measureTopRow)
+    topRowResizeObserver.observe(topRowRef.value)
+  }
   window.addEventListener('keydown', handleGlobalKeydown)
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', measureTopRow, { passive: true })
 })
 
 onUnmounted(() => {
+  topRowResizeObserver?.disconnect()
   window.removeEventListener('keydown', handleGlobalKeydown)
+  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', measureTopRow)
   if (highlightTimer !== null) {
     window.clearTimeout(highlightTimer)
   }
@@ -124,10 +196,19 @@ onUnmounted(() => {
 <template>
   <div class="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1C2526]">
     <!-- Sticky Header & Navigation -->
-    <header class="sticky top-0 z-40 border-b border-[#E5DDD0] bg-[#FAF7F2]/95 backdrop-blur-md">
+    <header
+      class="sticky top-0 z-40 border-b border-[#E5DDD0] bg-[#FAF7F2]/95 backdrop-blur-md transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none"
+      :class="{ 'shadow-xs': isHeaderCompact }"
+      :style="{ transform: isHeaderCompact ? `translateY(-${topRowHeight}px)` : 'translateY(0)' }"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <!-- Top Row: Brand + Global Search -->
-        <div class="flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between">
+        <!-- Top Row: Brand + Global Search (slides away on scroll down) -->
+        <div
+          ref="topRowRef"
+          class="flex flex-col gap-3 py-3 transition-opacity duration-150 motion-reduce:transition-none md:flex-row md:items-center md:justify-between"
+          :class="isHeaderCompact ? 'pointer-events-none opacity-0' : 'opacity-100'"
+          @focusin="isHeaderCompact = false"
+        >
           <button
             type="button"
             class="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#1F4E5F] rounded-lg cursor-pointer"
@@ -162,6 +243,8 @@ onUnmounted(() => {
               placeholder="搜尋行程、航班、餐廳、簽證…（按 / 或 ⌘K）"
               aria-label="全域搜尋行程、航班、餐廳、預算與行前檢核"
               class="w-full rounded-xl border border-[#DDD3C3] bg-white py-2 pl-10 pr-24 text-sm text-[#1C2526] placeholder:text-[#848F91] focus:border-[#1F4E5F] focus:ring-2 focus:ring-[#1F4E5F]/15 focus:outline-none transition-shadow"
+              @focus="isSearchFocused = true; isHeaderCompact = false"
+              @blur="isSearchFocused = false"
             />
             <div class="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
               <span
